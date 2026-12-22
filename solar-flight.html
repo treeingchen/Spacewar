@@ -155,7 +155,27 @@ button{font-family:inherit}
 .ebar.big{height:7px}
 .ebar::before{content:"";position:absolute;left:50%;top:9px;width:12px;height:12px;margin-left:-6px;border:1.5px solid rgba(255,60,60,.85);transform:rotate(45deg)}
 /* 雙人連線對戰 */
-#lobby{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);padding:16px 18px;z-index:12;text-align:center}
+#lobby{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(480px,94vw);max-height:94vh;overflow-y:auto;padding:16px 18px;z-index:12;text-align:center}
+/* 賽前平衡設定 */
+#lbSetup{margin:8px 0 2px;padding:10px 10px 12px;border:1px solid rgba(0,229,255,.25);border-radius:8px;background:rgba(0,20,35,.45)}
+#lbSetup .suH{font-size:14px;letter-spacing:1px;color:#fff;margin-bottom:6px}
+#lbSetup .suH small{font-size:11px;color:var(--c);opacity:.85;letter-spacing:0}
+#suTab{width:100%;border-collapse:collapse;font-size:12px}
+#suTab th{font-size:12px;padding:2px 4px 6px;font-weight:700}
+#suTab td{padding:3px 4px;vertical-align:middle}
+#suTab td.k{text-align:left;white-space:nowrap;color:#cfefff;width:1%}
+#suTab .cell{display:flex;align-items:center;gap:6px}
+#lbSetup input[type=range]{flex:1;min-width:60px;width:100%;pointer-events:auto;accent-color:var(--c);height:22px;margin:0}
+#lbSetup .p1 input[type=range]{accent-color:#22e4ff}#lbSetup .p2 input[type=range]{accent-color:#ff5a2a}
+#lbSetup .v{min-width:40px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:#fff}
+#lbSetup .v.chg{color:#ffd860}
+#lbSetup input:disabled{opacity:.55}
+#lbSetup .suTg{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:12px;color:#cfefff}
+#lbSetup .suBtns{display:flex;gap:8px;justify-content:center;margin:8px 0}
+#lbSetup .suBtns .btn{font-size:12px;padding:5px 10px}
+#suStart{width:100%;padding:11px 8px;font-size:15px}
+#suStart:disabled{opacity:.45;cursor:not-allowed}
+#suSum{font-size:11px;opacity:.75;margin-top:6px;line-height:1.5}
 #lobby .lbH{display:flex;align-items:center;justify-content:space-between;font-size:16px;letter-spacing:2px;color:#fff;text-shadow:0 0 8px var(--c);margin-bottom:12px;text-align:left}
 #lobby .lbH small{display:block;font-size:10px;letter-spacing:1px;color:var(--c);opacity:.8}
 #lbMain{display:flex;flex-direction:column;gap:10px}
@@ -247,11 +267,19 @@ button{font-family:inherit}
       <div class="lbJoin"><input id="lbCode" placeholder="輸入房號 SPACE-1234" maxlength="16" autocomplete="off" spellcheck="false"><button class="btn big warnb" id="lbJoinBtn">🚀 加入房間（2P）</button></div>
     </div>
     <div id="lbRoom" class="hidden">房號<b id="lbRoomCode">SPACE-0000</b><button class="btn" id="lbCopy">📋 複製房號</button></div>
+    <div id="lbSetup" class="hidden">
+      <div class="suH">⚙ 賽前平衡設定 <small id="suWho">（房主可調整）</small></div>
+      <table id="suTab"><thead><tr><th></th><th style="color:#22e4ff">1P 房主</th><th style="color:#ff5a2a">2P 挑戰者</th></tr></thead><tbody></tbody></table>
+      <div class="suTg">勝利條件：先取<input type="range" id="suTg" min="1" max="9" step="1" value="3"><b class="v" id="suTgV">3</b>擊殺</div>
+      <div class="suBtns" id="suBtns"><button class="btn" id="suReset">⚖ 恢復預設</button><button class="btn" id="suSwap">⇄ 對調 1P / 2P</button></div>
+      <button class="btn big okb" id="suStart" disabled>⚔ 開始對戰</button>
+      <div id="suSum"></div>
+    </div>
     <div id="lbStatus">請選擇【建立房間】或輸入房號【加入房間】</div>
     <div class="lbBtns"><button class="btn hidden" id="lbRetry">↻ 重試</button><button class="btn" id="lbSolo">返回單人模式</button></div>
-    <div class="lbNote">規則：先取 3 擊殺獲勝 · 對戰期間暫停 AI 敵軍 · 被擊毀 2 秒後自動重生並有 2 秒無敵<br>連線：PeerJS 公用信令伺服器 ＋ Google 公開 STUN（不需自架後端）</div>
+    <div class="lbNote">規則：房主可於開戰前調整雙方裝甲 / 護盾 / 攻擊力等參數 · 預設先取 3 擊殺獲勝 · 對戰期間暫停 AI 敵軍 · 被擊毀 2 秒後自動重生並有 2 秒無敵<br>連線：PeerJS 公用信令伺服器 ＋ Google 公開 STUN（不需自架後端）</div>
   </div>
-  <div id="vsResult" class="panel ia hidden"><div id="vrTitle">🏆 勝利！</div><div id="vrScore"></div><div id="vrSub"></div><button class="btn big" id="vrAgain">⚔ 再戰一場</button><button class="btn big" id="vrSolo">返回單人模式</button></div>
+  <div id="vsResult" class="panel ia hidden"><div id="vrTitle">🏆 勝利！</div><div id="vrScore"></div><div id="vrSub"></div><button class="btn big" id="vrAgain">⚔ 再戰一場</button><button class="btn big hidden" id="vrSetup">⚙ 調整設定</button><button class="btn big" id="vrSolo">返回單人模式</button></div>
   <div id="deadBox" class="panel ia hidden"><div class="dt">戰機已被擊毀</div><div class="ds">護盾與裝甲歸零 · 敵軍火力過於猛烈</div><button class="btn big" id="respawnBtn">↻ 點擊重生</button></div>
 
   <div id="tl" class="panel ia">
@@ -1868,7 +1896,8 @@ function updateShip(dt) {
   ship.quat.multiply(_q.setFromEuler(_e)).normalize();
   // 速度
   const wantWarp = inp && (K.ShiftLeft || K.ShiftRight || T.warp);
-  if (inp && (K.KeyW || T.boost)) ship.speed = Math.min(CRUISE, ship.speed + 50 * dt);
+  if (inp && (K.KeyW || T.boost)) ship.speed = Math.min(CRUISE * player.spd, ship.speed + 50 * player.spd * dt); // 推進速度（對戰平衡參數）
+  if (ship.speed > CRUISE * player.spd) ship.speed = Math.max(CRUISE * player.spd, ship.speed - 60 * dt);
   if (inp && (K.KeyS || T.brake)) ship.speed = Math.max(-12, ship.speed - 75 * dt);
   const jm = Math.hypot(T.jx, T.jy); if (T.jOn && jm > 0.25 && ship.speed < 22) ship.speed += 22 * jm * dt;
   ship.warpF += ((wantWarp ? 1 : 0) - ship.warpF) * (1 - Math.exp(-dt * (wantWarp ? 1.6 : 3)));
@@ -2069,7 +2098,7 @@ function drawRadar() {
 // =====================================================================
 //  共用：玩家狀態 / 啟用判定 / 可鎖定清單
 // =====================================================================
-const player = { shield: 100, armor: 100, lastHit: 99, dead: false, invul: 0, kills: 0, score: 0, alarmT: 0, vign: 0 };
+const player = { shield: 100, armor: 100, maxSh: 100, maxAr: 100, rg: 1, spd: 1, lastHit: 99, dead: false, invul: 0, kills: 0, score: 0, alarmT: 0, vign: 0 };
 let shieldFlash = 0, shieldMesh = null;
 function isActive() { return started && $('overlay').classList.contains('hidden') && !player.dead; }
 function lockList() { const l = lockables.filter(o => o.alive !== false); for (const e of enemies) if (e.active) l.push(e); if (NET.vs && opp.active) l.push(opp); return l; }
@@ -2635,8 +2664,8 @@ function damagePlayer(d, p, cont) {
 function updatePlayer(dt) {
   if (!player.dead) {
     player.lastHit += dt; player.invul = Math.max(0, player.invul - dt);
-    if (player.lastHit > 3 && player.shield < 100) player.shield = Math.min(100, player.shield + 9 * dt); // 護盾自動回復
-    if (player.armor < 30 && started) { player.alarmT -= dt; if (player.alarmT <= 0) { player.alarmT = 1.6; AudioSys.alarm(true); } }
+    if (player.lastHit > 3 && player.shield < player.maxSh) player.shield = Math.min(player.maxSh, player.shield + 9 * player.rg * dt); // 護盾自動回復
+    if (player.armor < player.maxAr * 0.3 && started) { player.alarmT -= dt; if (player.alarmT <= 0) { player.alarmT = 1.6; AudioSys.alarm(true); } }
     damageFx(dt); // 裝甲 < 40%：尾部火花與灰煙
     ship.group.visible = camMode === 1 ? false : (player.invul > 0 ? ((simTime * 10 | 0) % 2 === 0) : true);
   }
@@ -2657,7 +2686,7 @@ function killPlayer() {
 }
 function respawn() {
   $('deadBox').classList.add('hidden');
-  player.dead = false; player.shield = 100; player.armor = 100; player.invul = 3; player.lastHit = 99;
+  player.dead = false; player.shield = player.maxSh; player.armor = player.maxAr; player.invul = 3; player.lastHit = 99;
   for (const e of enemies) { e._pending = false; if (e.active) deactivateEnemy(e, true); }
   for (const s of eShots) { s.life = 0; s.m.visible = false; }
   const E = bodies.earth; navEndPos(E, ship.pos); _m4.lookAt(ship.pos, E.wp, UPV); ship.quat.setFromRotationMatrix(_m4);
@@ -2674,9 +2703,9 @@ function initEnemyBars() {
   for (let i = 0; i < enemies.length; i++) { const d = document.createElement('div'); d.className = 'ebar'; d.innerHTML = '<i></i>'; d.style.display = 'none'; c.appendChild(d); ebarEls.push(d); }
 }
 function updateCombatHUD() {
-  $('shBar').style.width = player.shield + '%'; $('arBar').style.width = player.armor + '%';
+  $('shBar').style.width = (player.maxSh > 0 ? player.shield / player.maxSh * 100 : 0) + '%'; $('arBar').style.width = player.armor / player.maxAr * 100 + '%';
   $('shVal').textContent = Math.round(player.shield); $('arVal').textContent = Math.round(player.armor);
-  $('arBar').parentElement.classList.toggle('low', player.armor < 30);
+  $('arBar').parentElement.classList.toggle('low', player.armor < player.maxAr * 0.3);
   $('kills').textContent = player.kills; $('scoreV').textContent = player.score;
   const n = enemies.reduce((a, e) => a + (e.active ? 1 : 0), 0);
   $('enemyN').textContent = n; $('score').classList.toggle('alert', n > 0);
@@ -2963,8 +2992,9 @@ function updateMuzzles(dt) {
   wGlows.forEach(g => { g.visible = w > 0.02 && camMode !== 1; const s = 2.2 + w * 6 + Math.random() * 0.6 * w; g.scale.set(s, s, 1); g.material.opacity = w * 0.55; });
 }
 function damageFx(dt) {
-  if (player.armor >= 40 || player.dead) return;
-  const sev = 1 - player.armor / 40;
+  const lim = player.maxAr * 0.4;
+  if (player.armor >= lim || player.dead) return;
+  const sev = 1 - player.armor / lim;
   dmgT -= dt; if (dmgT <= 0) { dmgT = 0.35 + Math.random() * (1.6 - sev); dmgBurst = 0.12 + Math.random() * 0.1; if (Math.random() < 0.5) AudioSys.spark(0.5); }
   dmgBurst -= dt;
   const back = _dv1.set(0, 0, 1).applyQuaternion(ship.quat);
@@ -3055,7 +3085,7 @@ function updateEnvFx(dt) {
   heatT -= dt; if (heat > 0.08 && heatT <= 0) { heatT = 1.3 - heat * 0.95; AudioSys.warnBeep(true); }
   if (heat > 0.85 && started) damagePlayer(heat * 7 * dt, null, true);
   // 護盾過低
-  warnT -= dt; if (!player.dead && started && player.shield < 25 && player.armor >= 30 && warnT <= 0) { warnT = 2.2; AudioSys.warnBeep(false); }
+  warnT -= dt; if (!player.dead && started && player.maxSh > 0 && player.shield < player.maxSh * 0.25 && player.armor >= player.maxAr * 0.3 && warnT <= 0) { warnT = 2.2; AudioSys.warnBeep(false); }
   // 穿越土星環 → 揚起冰晶
   ringNoteT -= dt;
   for (const r of ringTargets) {
@@ -3539,7 +3569,70 @@ const VS_COL = [
   { css: '#ff5a2a', tag: '2P', zh: '橘紅', hull: 0xf0d4c6, dark: 0x3c2622, glow: 0xff6a2a, cockE: 0xdd4400, cockC: 0x501a0b, noz: 0xff5a1f, core: 0xffc08f, spr: 0xff8a55, hue: 0.03 }
 ];
 const NET = { role: null, peer: null, conn: null, connected: false, vs: false, room: '', ping: 0, score: [0, 0], target: 3, over: false, rx: false,
-  sendT: 0, pingT: 0, me: 0, joinTimer: null, retry: null, lastOppHit: -1e9, closing: false };
+  sendT: 0, pingT: 0, me: 0, joinTimer: null, retry: null, lastOppHit: -1e9, closing: false, cfg: null };
+// ---------- 賽前平衡設定（房主權威） ----------
+// [鍵, 名稱, 最小, 最大, 間距, 預設, 單位]
+const SU_DEF = [
+  ['ar', '裝甲（血量）', 20, 300, 10, 100, ''],
+  ['sh', '護盾上限', 0, 300, 10, 100, ''],
+  ['atk', '攻擊力', 25, 300, 5, 100, '%'],
+  ['rg', '護盾回復', 0, 300, 10, 100, '%'],
+  ['spd', '推進速度', 60, 150, 5, 100, '%']
+];
+function defPCfg() { const o = {}; for (const d of SU_DEF) o[d[0]] = d[5]; return o; }
+function defCfg() { return { tg: 3, p: [defPCfg(), defPCfg()] }; }
+function cleanCfg(c) { // 收到的設定一律夾回合法範圍
+  const out = defCfg(); if (!c || !Array.isArray(c.p)) return out;
+  out.tg = clamp(Math.round(+c.tg || 3), 1, 9);
+  for (const i of [0, 1]) for (const d of SU_DEF) { const v = c.p[i] && +c.p[i][d[0]]; if (Number.isFinite(v)) out.p[i][d[0]] = clamp(Math.round(v), d[2], d[3]); }
+  return out;
+}
+NET.cfg = defCfg();
+function isDefCfg(c) { return c.tg === 3 && c.p.every(p => SU_DEF.every(d => p[d[0]] === d[5])); }
+function oppAtk() { return NET.vs ? NET.cfg.p[1 - NET.me].atk / 100 : 1; }
+function applyMyCfg() {
+  const c = NET.cfg.p[NET.me];
+  player.maxAr = c.ar; player.maxSh = c.sh; player.rg = c.rg / 100; player.spd = c.spd / 100;
+  player.shield = Math.min(player.shield, player.maxSh); player.armor = Math.min(player.armor, player.maxAr);
+}
+function soloCfg() { player.maxAr = 100; player.maxSh = 100; player.rg = 1; player.spd = 1; }
+function cfgLine(p) { return `裝甲 ${p.ar} · 護盾 ${p.sh} · 攻擊 ${p.atk}% · 回盾 ${p.rg}% · 速度 ${p.spd}%`; }
+function initSetup() {
+  const tb = $('suTab').tBodies[0];
+  tb.innerHTML = SU_DEF.map(d => `<tr><td class="k">${d[1]}</td>` + [0, 1].map(i =>
+    `<td class="p${i + 1}"><div class="cell"><input type="range" min="${d[2]}" max="${d[3]}" step="${d[4]}" data-k="${d[0]}" data-i="${i}"><span class="v" id="suV_${d[0]}_${i}"></span></div></td>`).join('') + '</tr>').join('');
+  const onIn = e => {
+    const t = e.target; if (NET.role !== 'host') return;
+    if (t.id === 'suTg') NET.cfg.tg = +t.value; else if (t.dataset.k) NET.cfg.p[+t.dataset.i][t.dataset.k] = +t.value; else return;
+    renderSetup(true); netSend({ t: 'cfg', c: NET.cfg });
+  };
+  $('lbSetup').addEventListener('input', onIn);
+  $('suReset').onclick = () => { if (NET.role !== 'host') return; NET.cfg = defCfg(); renderSetup(); netSend({ t: 'cfg', c: NET.cfg }); };
+  $('suSwap').onclick = () => { if (NET.role !== 'host') return; NET.cfg.p.reverse(); renderSetup(); netSend({ t: 'cfg', c: NET.cfg }); };
+  $('suStart').onclick = () => { if (NET.role !== 'host' || !NET.connected) return; startMatch(true); };
+}
+function renderSetup(valuesOnly) {
+  const host = NET.role === 'host', c = NET.cfg;
+  for (const el of $('lbSetup').querySelectorAll('input[data-k]')) {
+    const k = el.dataset.k, i = +el.dataset.i, v = c.p[i][k], d = SU_DEF.find(x => x[0] === k);
+    if (!valuesOnly || document.activeElement !== el) el.value = v;
+    el.disabled = !host;
+    const sp = $(`suV_${k}_${i}`); sp.textContent = v + d[6]; sp.classList.toggle('chg', v !== d[5]);
+  }
+  const tg = $('suTg'); if (!valuesOnly || document.activeElement !== tg) tg.value = c.tg; tg.disabled = !host;
+  $('suTgV').textContent = c.tg; $('suTgV').classList.toggle('chg', c.tg !== 3);
+  if (valuesOnly) { updSetupSum(); return; }
+  $('suWho').textContent = host ? '（房主可調整，對手畫面即時同步）' : `（由房主設定 · 你是 ${VS_COL[NET.me].tag}）`;
+  $('suBtns').classList.toggle('hidden', !host);
+  $('suStart').classList.toggle('hidden', !host);
+  $('suStart').disabled = !NET.connected;
+  $('suStart').textContent = NET.connected ? '⚔ 開始對戰' : '⏳ 等待對手加入後即可開始';
+  updSetupSum();
+}
+function updSetupSum() {
+  $('suSum').textContent = isDefCfg(NET.cfg) ? '目前為預設平衡（雙方數值相同）' : '黃色數值＝已偏離預設；攻擊力會乘上該玩家所有武器（電漿砲 / 魚雷 / 貫穿雷射）對對手的傷害';
+}
+function showSetup() { $('lobby').classList.remove('hidden'); $('lbMain').classList.add('hidden'); $('lbSetup').classList.remove('hidden'); renderSetup(); }
 const PEER_CDNS = ['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
 const PEER_OPTS = { debug: 1, config: { iceServers: [
   { urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun2.l.google.com:19302' }, { urls: 'stun:stun3.l.google.com:19302' }] } };
@@ -3576,7 +3669,8 @@ function tryFullscreen() { const d = document.documentElement; if (!document.ful
 function openLobby() {
   if (!started) { started = true; $('overlay').classList.add('hidden'); AudioSys.init(); }
   $('lobby').classList.remove('hidden'); setModeBtns('vs');
-  if (!NET.peer) { $('lbMain').classList.remove('hidden'); $('lbRoom').classList.add('hidden'); lbStatus('請選擇【建立房間】或輸入房號【加入房間】'); }
+  if (!NET.peer) { $('lbMain').classList.remove('hidden'); $('lbRoom').classList.add('hidden'); $('lbSetup').classList.add('hidden'); lbStatus('請選擇【建立房間】或輸入房號【加入房間】'); }
+  else if (NET.role === 'host' || NET.connected) { $('lbSetup').classList.remove('hidden'); renderSetup(); }
 }
 function netSend(m) { const c = NET.conn; if (c && c.open) { try { c.send(m); } catch (e) { } } }
 function netReset() {
@@ -3589,12 +3683,12 @@ function netReset() {
 }
 async function hostRoom() {
   netReset(); NET.role = 'host'; NET.me = 0; NET.retry = hostRoom;
-  $('lbMain').classList.add('hidden'); $('lbRoom').classList.add('hidden');
+  $('lbMain').classList.add('hidden'); $('lbRoom').classList.add('hidden'); $('lbSetup').classList.add('hidden');
   lbStatus('🔄 連線中…（載入 PeerJS 並註冊房號）', 'wait');
   let P; try { P = await loadPeerJS(); } catch (e) { lbStatus('❌ 連線失敗：無法載入 PeerJS 函式庫（請確認可連上 CDN）', 'err', true); return; }
   const code = newRoomCode(); NET.room = code;
   const peer = new P(peerId(code), PEER_OPTS); NET.peer = peer;
-  peer.on('open', () => { $('lbRoom').classList.remove('hidden'); $('lbRoomCode').textContent = code; lbStatus('⏳ 等待對手加入…（把房號傳給朋友，在另一台電腦按【加入房間】）', 'wait'); });
+  peer.on('open', () => { $('lbRoom').classList.remove('hidden'); $('lbRoomCode').textContent = code; showSetup(); lbStatus('⏳ 等待對手加入…（把房號傳給朋友，在另一台電腦按【加入房間】；等待期間可先調整平衡設定）', 'wait'); });
   peer.on('connection', c => {
     if (NET.conn && NET.conn.open) { c.on('open', () => { try { c.send({ t: 'full' }); } catch (e) { } setTimeout(() => c.close(), 400); }); return; }
     lbStatus('🔄 對手連線中…', 'wait'); bindConn(c);
@@ -3608,7 +3702,7 @@ async function hostRoom() {
 async function joinRoom(codeIn) {
   const code = normCode(codeIn != null ? codeIn : $('lbCode').value);
   if (!/^SPACE-\d{4}$/.test(code)) { lbStatus('⚠ 房號格式應為 SPACE-1234（也可只輸入 4 位數字）', 'err'); return; }
-  netReset(); NET.role = 'guest'; NET.me = 1; NET.room = code; NET.retry = () => joinRoom(code);
+  netReset(); NET.role = 'guest'; NET.me = 1; NET.room = code; NET.retry = () => joinRoom(code); $('lbSetup').classList.add('hidden');
   lbStatus(`🔄 連線中…（尋找房間 <b>${code}</b>）`, 'wait');
   let P; try { P = await loadPeerJS(); } catch (e) { lbStatus('❌ 連線失敗：無法載入 PeerJS 函式庫（請確認可連上 CDN）', 'err', true); return; }
   const peer = new P(PEER_OPTS); NET.peer = peer;
@@ -3623,9 +3717,9 @@ function bindConn(c) {
   NET.conn = c;
   c.on('open', () => {
     clearTimeout(NET.joinTimer); NET.connected = true;
-    lbStatus('✅ 已連線！正在進入對戰…', 'ok');
     netSend({ t: 'hello', v: 1 });
-    if (NET.role === 'host') startMatch(true);
+    if (NET.role === 'host') { showSetup(); netSend({ t: 'cfg', c: NET.cfg }); lbStatus('✅ 對手已加入！調整雙方平衡參數後按【開始對戰】', 'ok'); AudioSys.lockOn && AudioSys.lockOn(); }
+    else { showSetup(); lbStatus('✅ 已連線！等待房主調整設定並開始對戰…', 'wait'); }
   });
   c.on('data', onNet);
   c.on('close', () => { if (NET.conn === c) onDisconnect(); });
@@ -3636,8 +3730,8 @@ function onDisconnect() {
   NET.connected = false; NET.conn = null;
   endVs();
   $('lobby').classList.remove('hidden'); $('lbMain').classList.add('hidden');
-  if (NET.role === 'host' && NET.peer) { $('lbRoom').classList.remove('hidden'); lbStatus('⚠ 對手已斷線 · 房間仍開放，等待對手重新加入…', 'err', false); }
-  else lbStatus('⚠ 對手已斷線（房主離開或網路中斷）', 'err', true);
+  if (NET.role === 'host' && NET.peer) { $('lbRoom').classList.remove('hidden'); showSetup(); lbStatus('⚠ 對手已斷線 · 房間仍開放，等待對手重新加入…', 'err', false); }
+  else { $('lbSetup').classList.add('hidden'); lbStatus('⚠ 對手已斷線（房主離開或網路中斷）', 'err', true); }
   toast('⚠ 對手已斷線');
 }
 function onNet(m) {
@@ -3645,7 +3739,9 @@ function onNet(m) {
   switch (m.t) {
     case 'hello': break;
     case 'full': lbStatus('❌ 此房間已滿（已有兩位玩家）', 'err', true); break;
-    case 'start': NET.target = m.tg || 3; simTime = m.s; NET.score = [0, 0]; startMatch(false); break;
+    case 'start': if (m.c) NET.cfg = cleanCfg(m.c); NET.target = NET.cfg.tg = clamp(m.tg || NET.cfg.tg, 1, 9); simTime = m.s; NET.score = [0, 0]; startMatch(false); break;
+    case 'cfg': if (NET.role === 'guest') { NET.cfg = cleanCfg(m.c); renderSetup(); } break;
+    case 'setup': if (NET.role === 'guest') { endVs(); showSetup(); lbStatus('⚙ 房主正在調整平衡設定…', 'wait'); } break;
     case 'st': ghostState(m); break;
     case 'tm': if (NET.role === 'guest') syncTime(m.s); break;
     case 'pi': netSend({ t: 'po', c: m.c }); break;
@@ -3667,7 +3763,8 @@ function syncTime(s) {
 // ---------- 比賽流程 ----------
 function startMatch(broadcast) {
   NET.vs = true; NET.over = false; NET.score = [0, 0];
-  if (broadcast) netSend({ t: 'start', s: simTime, tg: NET.target });
+  if (NET.role === 'host') NET.target = NET.cfg.tg;
+  if (broadcast) netSend({ t: 'start', s: simTime, tg: NET.target, c: NET.cfg });
   beginVs();
 }
 function beginVs() {
@@ -3680,28 +3777,34 @@ function beginVs() {
   paintShip(ship, me); paintShip(opp, op);
   opp.tag = VS_COL[op].tag; opp.color = VS_COL[op].css;
   opp.info = { zh: `對手 ${VS_COL[op].tag}`, en: op ? 'RIVAL PILOT · CHALLENGER' : 'RIVAL PILOT · HOST', type: '連線玩家',
-    rows: [['駕駛', op ? '2P 挑戰者' : '1P 房主'], ['塗裝', VS_COL[op].zh + '色'], ['武裝', '電漿砲 / 光子魚雷 / 貫穿雷射'], ['連線', 'WebRTC P2P']] };
+    rows: [['駕駛', op ? '2P 挑戰者' : '1P 房主'], ['塗裝', VS_COL[op].zh + '色'], ['裝甲 / 護盾', `${NET.cfg.p[op].ar} / ${NET.cfg.p[op].sh}`], ['攻擊力', NET.cfg.p[op].atk + '%'], ['推進速度', NET.cfg.p[op].spd + '%'], ['武裝', '電漿砲 / 光子魚雷 / 貫穿雷射'], ['連線', 'WebRTC P2P']] };
+  opp.maxHp = Math.max(1, NET.cfg.p[op].ar + NET.cfg.p[op].sh); opp.sh = NET.cfg.p[op].sh; opp.ar = NET.cfg.p[op].ar; opp.hp = opp.maxHp;
+  $('lbSetup').classList.add('hidden'); $('vrSetup').classList.add('hidden');
   $('oppArrow').style.borderBottomColor = VS_COL[op].css; $('oppTag').style.color = VS_COL[op].css;
   $('vsMe').textContent = `你是 ${VS_COL[me].tag}（${VS_COL[me].zh}）`; $('vsMe').style.color = VS_COL[me].css;
   updateBodies(0); updateBelt(0);
-  player.dead = false; player.shield = 100; player.armor = 100; player.lastHit = 99; player.invul = 2;
+  applyMyCfg();
+  player.dead = false; player.shield = player.maxSh; player.armor = player.maxAr; player.lastHit = 99; player.invul = 2;
   if (LZ.state) { LZ.state = 0; LZ.cool = 0; LZ.beam.visible = false; LZ.flare.visible = false; }
   vsSpawn(me);
   NET.lastOppHit = -1e9; setScore([0, 0], true);
   if (locked && locked.isEnemy) setLock(null);
   toast(`⚔ 對戰開始！先取 ${NET.target} 擊殺者獲勝`); AudioSys.warpIn(1);
+  if (!isDefCfg(NET.cfg)) setTimeout(() => toast(`⚖ 已套用房主平衡設定 · 你：${cfgLine(NET.cfg.p[me])}`), 1600);
 }
 function endVs() {
   const was = NET.vs; NET.vs = false; NET.over = false;
   opp.has = false; opp.active = false; opp.buf.length = 0; if (opp.group) opp.group.visible = false; if (oppBeam) oppBeam.visible = false; if (oppBall) oppBall.visible = false;
   if (locked === opp) { setLock(null); lockManual = 0; }
   for (const id of ['vsHud', 'ping', 'oppArrow', 'oppTag', 'vsMsg', 'vsResult']) $(id).classList.add('hidden');
-  if (was && player.dead) { player.dead = false; player.shield = 100; player.armor = 100; ship.group.visible = true; }
+  soloCfg();
+  if (was && player.dead) { player.dead = false; ship.group.visible = true; }
+  if (was) { player.shield = player.maxSh; player.armor = player.maxAr; }
 }
 function leaveVs() {
   netSend({ t: 'bye' });
   setTimeout(() => { netReset(); }, 60);
-  NET.role = null; $('lobby').classList.add('hidden'); setModeBtns('solo');
+  NET.role = null; $('lobby').classList.add('hidden'); $('lbSetup').classList.add('hidden'); setModeBtns('solo');
   endVs(); paintShip(ship, 0);
   toast('已返回【單人自由探索】模式');
 }
@@ -3738,7 +3841,7 @@ function vsDie() {
 }
 function vsRespawn() {
   if (!NET.vs) return;
-  player.dead = false; player.shield = 100; player.armor = 100; player.lastHit = 99; player.invul = 2;
+  player.dead = false; player.shield = player.maxSh; player.armor = player.maxAr; player.lastHit = 99; player.invul = 2;
   vsSpawn(NET.me); toast('✦ 已於安全區域重生（2 秒無敵保護）');
 }
 function scoreDeath(victim, credit) { // 只在房主端執行
@@ -3762,9 +3865,14 @@ function showResult() {
   $('vrTitle').textContent = win ? '🏆 勝利！' : '💀 落敗'; $('vrTitle').style.color = win ? '#ffd860' : '#ff7070';
   $('vrScore').innerHTML = `<span style="color:${VS_COL[0].css}">1P ${NET.score[0]}</span> : <span style="color:${VS_COL[1].css}">${NET.score[1]} 2P</span>`;
   $('vrSub').textContent = `先取 ${NET.target} 擊殺 · 你是 ${VS_COL[me].tag}`;
-  $('vrAgain').disabled = false; $('vrAgain').textContent = '⚔ 再戰一場';
+  $('vrAgain').disabled = false; $('vrAgain').textContent = NET.role === 'host' ? '⚔ 再戰一場（相同設定）' : '⚔ 再戰一場';
+  $('vrSetup').classList.toggle('hidden', NET.role !== 'host');
   $('vsResult').classList.remove('hidden');
   if (win) AudioSys.restore(); else AudioSys.killBoom(false, 0.5);
+}
+function rematchSetup() { // 房主：回到賽前設定
+  if (!NET.connected) { toast('對手已離線'); return; }
+  endVs(); netSend({ t: 'setup' }); showSetup(); lbStatus('⚙ 調整雙方平衡參數後按【開始對戰】', 'ok');
 }
 function rematch() {
   if (!NET.connected) { toast('對手已離線'); return; }
@@ -3884,7 +3992,7 @@ function updateGhost(dt) {
       oppLzT = 0.08;
       const px = ship.pos.x - A.x, py = ship.pos.y - A.y, pz = ship.pos.z - A.z, t = px * dir.x + py * dir.y + pz * dir.z;
       if (t > 0 && t < LZ_LEN && px * px + py * py + pz * pz - t * t < 1.7 * 1.7) {
-        NET.lastOppHit = performance.now(); damagePlayer(7, ship.pos.clone(), true); shake = Math.max(shake, 0.5);
+        NET.lastOppHit = performance.now(); damagePlayer(7 * oppAtk(), ship.pos.clone(), true); shake = Math.max(shake, 0.5);
         for (let i = 0; i < 8; i++) PA.emit(ship.pos, randUnit(_gv1).multiplyScalar(6 + Math.random() * 12), pick([[1, .9, .6], [.6, .95, 1], [1, .5, .2]]), 0.16, 0.35, 2.5, 0, null, -0.4, 1);
       }
     }
@@ -3912,7 +4020,7 @@ function netProjCheck(p) { // 回傳 true = 已處理（命中玩家機體）
   if (p.remote) {
     if (player.dead || segSphere(p.prev, p.m.position, ship.pos, 1.35) < 0) return false;
     NET.lastOppHit = performance.now();
-    damagePlayer(p.heavy ? 30 : 4, p.m.position.clone());
+    damagePlayer((p.heavy ? 30 : 4) * oppAtk(), p.m.position.clone());
     if (p.heavy) { spawnFlash(p.m.position, 0xffaa44, 6, 0.35); spawnShock(p.m.position.clone(), 0xffb060, 9, 0.5); AudioSys.boom(true, 1); }
     p.life = 0; p.m.visible = false; return true;
   }
@@ -3998,6 +4106,7 @@ $('lbCopy').onclick = () => {
 $('lbSolo').onclick = () => leaveVs();
 $('lbClose').onclick = () => { $('lobby').classList.add('hidden'); if (!NET.peer && !NET.vs) setModeBtns('solo'); };
 $('vrAgain').onclick = () => rematch();
+$('vrSetup').onclick = () => rematchSetup();
 $('vrSolo').onclick = () => { $('vsResult').classList.add('hidden'); leaveVs(); };
 addEventListener('beforeunload', () => { netSend({ t: 'bye' }); });
 
@@ -4047,7 +4156,7 @@ try {
   buildShip(); initWeapons(); initFxPools(); initStreaks(); initLabels(); initShipExtras(); initLaser();
   PA = makeParticles(isTouch ? 800 : 1200, THREE.AdditiveBlending);
   PN = makeParticles(isTouch ? 320 : 500, THREE.NormalBlending);
-  initFrags(); initEnemies(); initPlayerFx(); initEnemyBars(); initChunks(); collectOrbitLines(); applyOrbits(); initVs();
+  initFrags(); initEnemies(); initPlayerFx(); initEnemyBars(); initChunks(); collectOrbitLines(); applyOrbits(); initVs(); initSetup();
   setWeapon(0);
   // 初始位置：地球附近
   updateBodies(0);
@@ -4065,7 +4174,7 @@ $('startBtn').onclick = () => {
   if (!window._welcomed) { window._welcomed = true; toast('歡迎，指揮官！點擊左上導航即可躍遷至任一天體'); }
 };
 window.__sim = { ship, bodies, startNav, impact, testHit, setWeapon, fire, K, T, spawnFleet, restoreAll, player, belt, enemies, orbiters, onHit, craterAt, surfaces, damagePlayer, galilean,
-  LZ, laserTrigger, setCamMode, cam: () => camMode, chunks, tunnels, shatterPlanet, toggleOrbits, orbitCam, setLock, sphereTargets, splitAsteroid, breakAsteroid, hitAsteroid, laserTrace, NET, opp, hostRoom, joinRoom, leaveVs };
+  LZ, laserTrigger, setCamMode, cam: () => camMode, chunks, tunnels, shatterPlanet, toggleOrbits, orbitCam, setLock, sphereTargets, splitAsteroid, breakAsteroid, hitAsteroid, laserTrace, NET, opp, hostRoom, joinRoom, leaveVs, rematchSetup };
 </script>
 </body>
 </html>
