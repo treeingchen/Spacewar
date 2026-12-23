@@ -1798,7 +1798,10 @@ let mlocked = false;
 function lockAllowed() {
   return started && KB.mode === 'lock' && !isTouch && ['overlay', 'lobby', 'keyset', 'vsResult', 'deadBox'].every(id => $(id).classList.contains('hidden'));
 }
-function requestMouseLock() { try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => { }); } catch (e) { } }
+function requestMouseLock() { // 優先使用原始滑鼠輸入（unadjustedMovement：避開作業系統滑鼠加速造成的忽快忽慢），不支援時退回一般鎖定
+  const plain = () => { try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => { }); } catch (e) { } };
+  try { const r = canvas.requestPointerLock({ unadjustedMovement: true }); if (r && r.catch) r.catch(() => plain()); else if (!r) { /* 舊版瀏覽器：已同步請求 */ } } catch (e) { plain(); }
+}
 function setMouseMode(m, announce) {
   KB.mode = m === 'lock' ? 'lock' : 'drag'; kbSave();
   if (KB.mode !== 'lock' && mlocked) document.exitPointerLock();
@@ -1806,15 +1809,20 @@ function setMouseMode(m, announce) {
   if (announce) toast(KB.mode === 'lock' ? '🎯 滑鼠直接轉向：點一下畫面進入，按 Esc 退出' : '🖱 滑鼠轉向：按住滑鼠拖曳');
 }
 document.addEventListener('pointerlockchange', () => {
-  const was = mlocked; mlocked = document.pointerLockElement === canvas;
+  const was = mlocked; mlocked = document.pointerLockElement === canvas; mlT = performance.now(); mlAvg = 0;
   if (!mlocked) for (const k in K) if (k.startsWith('Mouse')) K[k] = false;
   if (mlocked && !was) toast('🎯 滑鼠直接轉向中 · 按 Esc 退出');
   else if (!mlocked && was && started) toast('已退出滑鼠直接轉向 · 點一下畫面可重新進入');
 });
 document.addEventListener('pointerlockerror', () => { if (KB.mode === 'lock') toast('⚠ 瀏覽器拒絕鎖定滑鼠，請再點一次畫面'); });
+let mlT = 0, mlAvg = 0; // 鎖定開始時間、近期平均移動量（過濾瀏覽器偶發的異常跳動）
 document.addEventListener('mousemove', e => {
   if (!mlocked) return;
-  const k = KB.sens / 100, dx = (e.movementX || 0) * k, dy = (e.movementY || 0) * k * (KB.inv ? -1 : 1);
+  const mx = e.movementX || 0, my = e.movementY || 0, m = Math.hypot(mx, my);
+  if (performance.now() - mlT < 120) return; // 剛鎖定的前幾筆常是游標跳回中心的假移動
+  if (m > 260 || (m > 90 && m > mlAvg * 8 + 40)) return; // 單筆異常巨大（Chrome 已知問題）→ 丟棄
+  mlAvg = mlAvg * 0.8 + m * 0.2;
+  const k = KB.sens / 100, dx = mx * k, dy = my * k * (KB.inv ? -1 : 1);
   if (camMode === 2) { orbitCam.yaw -= dx * 0.006; orbitCam.pitch = clamp(orbitCam.pitch + dy * 0.005, -1.45, 1.45); return; }
   mdx += dx; mdy += dy;
 });
@@ -2112,7 +2120,8 @@ function updateShip(dt) {
   }
   const k = 1 - Math.exp(-dt * 6);
   ship.ang.x += (pitch * 1.25 - ship.ang.x) * k; ship.ang.y += (yaw * 1.25 - ship.ang.y) * k; ship.ang.z += (roll * 2.0 - ship.ang.z) * k;
-  const mp = inp ? -mdy * 0.0032 : 0, my = inp ? -mdx * 0.0032 : 0; mdx = mdy = 0;
+  const RMAX = 0.11; // 每幀最大轉向角（弧度），避免滑鼠異常跳動造成瞬間大轉向
+  const mp = inp ? clamp(-mdy * 0.0032, -RMAX, RMAX) : 0, my = inp ? clamp(-mdx * 0.0032, -RMAX, RMAX) : 0; mdx = mdy = 0;
   _e.set(ship.ang.x * dt + mp, ship.ang.y * dt + my, ship.ang.z * dt);
   ship.quat.multiply(_q.setFromEuler(_e)).normalize();
   // 速度
