@@ -25,6 +25,28 @@ button{font-family:inherit}
 #tl{position:absolute;left:10px;top:10px;padding:8px 10px;max-width:330px}
 #title{font-size:13px;font-weight:700;letter-spacing:2px;text-shadow:0 0 8px var(--c)}
 #title small{display:block;font-size:10px;opacity:.6;letter-spacing:1px;font-weight:400}
+#tlFold{float:right;margin:0 0 0 10px;padding:2px 8px;font-size:11px;letter-spacing:0}
+#tl.fold{padding:6px 8px}#tl.fold #tlBody{display:none}#tl.fold #title small{display:none}#tl.fold #title{font-size:12px}
+/* 按鍵與滑鼠設定 */
+#keyset{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,96vw);max-height:92vh;overflow-y:auto;padding:14px 16px;z-index:13}
+#keyset .ksH{display:flex;align-items:center;justify-content:space-between;font-size:16px;letter-spacing:2px;color:#fff;text-shadow:0 0 8px var(--c);margin-bottom:10px}
+#keyset .ksH small{display:block;font-size:10px;letter-spacing:1px;color:var(--c);opacity:.8}
+#keyset .ksSec{margin:4px 0 10px;padding:8px 10px;border:1px solid rgba(0,229,255,.22);border-radius:8px;background:rgba(0,20,35,.45);font-size:12.5px}
+#keyset .ksSec h4{margin:0 0 6px;font-size:13px;color:#fff;font-weight:700;letter-spacing:1px}
+#keyset .ksMode{display:flex;gap:8px}#keyset .ksMode .btn{flex:1;font-size:12.5px;padding:7px 6px}
+#keyset .ksRow{display:flex;align-items:center;gap:8px;margin-top:8px;color:#cfefff}
+#keyset .ksRow input[type=range]{flex:1;accent-color:var(--c);pointer-events:auto}
+#keyset .ksRow input[type=checkbox]{width:16px;height:16px;accent-color:var(--c);pointer-events:auto}
+#keyset .ksNote{font-size:11px;opacity:.7;margin-top:6px;line-height:1.5}
+#ksTab{width:100%;border-collapse:collapse;font-size:12.5px}
+#ksTab th{font-size:11px;font-weight:400;opacity:.7;padding:0 4px 4px}
+#ksTab td{padding:2px 4px}#ksTab td.k{text-align:left;color:#cfefff;white-space:nowrap}
+#ksTab tr:nth-child(even) td{background:rgba(0,229,255,.04)}
+#keyset .kb{width:100%;min-width:92px;padding:4px 6px;font-size:12px;color:#fff}
+#keyset .kb.empty{color:var(--c);opacity:.45}
+#keyset .kb.wait{background:rgba(255,216,96,.25);border-color:#ffd860;color:#ffd860;animation:blink 1s steps(2) infinite}
+#keyset .ksBtns{display:flex;gap:8px;justify-content:center;margin-top:10px}
+#mlHint{position:absolute;left:50%;top:calc(50% + 46px);transform:translateX(-50%);font-size:12px;color:#fff;padding:4px 10px;border-radius:12px;background:rgba(0,20,35,.55);border:1px solid rgba(0,229,255,.35);text-shadow:0 0 4px #000;pointer-events:none;white-space:nowrap}
 .row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 #navGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
 #navGrid .btn{padding:6px 2px;font-size:12px}
@@ -294,7 +316,8 @@ button{font-family:inherit}
   <div id="deadBox" class="panel ia hidden"><div class="dt">戰機已被擊毀</div><div class="ds">護盾與裝甲歸零 · 敵軍火力過於猛烈</div><button class="btn big" id="respawnBtn">↻ 點擊重生</button></div>
 
   <div id="tl" class="panel ia">
-    <div id="title">SOL-X 星際飛行模擬器<small>SOLAR SYSTEM FREE-FLIGHT &amp; COMBAT SIM</small></div>
+    <div id="title"><button class="btn" id="tlFold" title="收合選單（P）">◀</button>SOL-X 星際飛行模擬器<small>SOLAR SYSTEM FREE-FLIGHT &amp; COMBAT SIM</small></div>
+    <div id="tlBody">
     <div class="row">
       <button class="btn on" id="modeSolo">🛰 單人自由探索</button>
       <button class="btn" id="modeVs">⚔ 多人連線對戰</button>
@@ -304,6 +327,7 @@ button{font-family:inherit}
       <button class="btn" id="w2">2 光子魚雷</button>
       <button class="btn" id="muteBtn">🔊 音效</button>
       <button class="btn" id="helpBtn">? 操作</button>
+      <button class="btn" id="keysBtn">⌨ 按鍵設定</button>
     </div>
     <div class="row">
       <button class="btn big warnb" id="fleetBtn">⚔ 生成敵軍艦隊</button>
@@ -334,6 +358,24 @@ button{font-family:inherit}
       <button class="btn" data-nav="callisto">卡利斯多</button>
       <button class="btn" id="stopBtn">全停 X</button>
     </div>
+    </div>
+  </div>
+  <div id="mlHint" class="hidden">🎯 點擊畫面進入滑鼠直接轉向 · 按 Esc 退出</div>
+  <div id="keyset" class="panel ia hidden">
+    <div class="ksH"><div>⌨ 按鍵與滑鼠設定<small>CONTROLS · 設定自動儲存在這台裝置的瀏覽器</small></div><button class="btn" id="ksClose">✕</button></div>
+    <div class="ksSec">
+      <h4>🖱 滑鼠轉向方式</h4>
+      <div class="ksMode"><button class="btn" id="ksDrag">按住滑鼠拖曳轉向</button><button class="btn" id="ksLock">移動滑鼠直接轉向（Esc 退出）</button></div>
+      <div class="ksRow">滑鼠靈敏度<input type="range" id="ksSens" min="25" max="300" step="5"><b id="ksSensV">100%</b></div>
+      <label class="ksRow"><input type="checkbox" id="ksInv">反轉上下（滑鼠往前推＝機首朝下）</label>
+      <div class="ksNote">「直接轉向」模式：點一下畫面即鎖定滑鼠游標，移動滑鼠就能轉向、左鍵開火；按 <b>Esc</b> 退出並恢復游標，再點畫面可重新進入。</div>
+    </div>
+    <div class="ksSec">
+      <h4>⌨ 按鍵配置</h4>
+      <table id="ksTab"><thead><tr><th></th><th>主要按鍵</th><th>備用按鍵</th></tr></thead><tbody></tbody></table>
+      <div class="ksNote">點一下欄位後按下新的鍵即可更改（在該欄位上按滑鼠左 / 中 / 右 / 側鍵可設為滑鼠按鍵）· <b>Esc</b> 取消 · <b>Backspace / Delete</b> 清除。若新按鍵已被其他動作使用，會自動和它對調。</div>
+    </div>
+    <div class="ksBtns"><button class="btn" id="ksReset">↺ 全部恢復預設</button><button class="btn okb" id="ksDone">✔ 完成</button></div>
   </div>
 
   <div id="ping" class="hidden">Ping -- ms</div>
@@ -386,7 +428,7 @@ button{font-family:inherit}
     <h2>SOLAR SYSTEM FREE-FLIGHT · INTERSTELLAR GUNNERY</h2>
     <div id="loadWrap"><div id="loadBar"></div></div>
     <div id="loadMsg">正在載入 Three.js 引擎…</div>
-    <div class="keys">
+    <div class="keys" id="keyHelp">
       <div><b>W / S</b>加速 / 減速</div>
       <div><b>Shift（按住）</b>曲速衝刺</div>
       <div><b>A / D、← →</b>左右轉向</div>
@@ -1667,33 +1709,201 @@ const K = {};
 const T = { fire: false, boost: false, warp: false, brake: false, rl: false, rr: false, jx: 0, jy: 0, jOn: false };
 let mouseFire = false, dragging = false, mdx = 0, mdy = 0, started = false;
 let downX = 0, downY = 0, moved = 0;
+// ---------- 自訂按鍵（儲存在瀏覽器 localStorage） ----------
+// [動作代號, 名稱, 類型（hold 按住 / press 單按）, 預設按鍵]
+const ACTS = [
+  ['fwd', '加速前進', 'hold', ['KeyW']], ['back', '減速 / 倒退', 'hold', ['KeyS']],
+  ['yawL', '左轉', 'hold', ['KeyA', 'ArrowLeft']], ['yawR', '右轉', 'hold', ['KeyD', 'ArrowRight']],
+  ['pitU', '機首上仰', 'hold', ['ArrowUp']], ['pitD', '機首下俯', 'hold', ['ArrowDown']],
+  ['rolL', '左滾轉', 'hold', ['KeyQ']], ['rolR', '右滾轉', 'hold', ['KeyE']],
+  ['up', '垂直上升', 'hold', ['KeyR']], ['down', '垂直下降', 'hold', ['KeyF']],
+  ['warp', '曲速衝刺（按住）', 'hold', ['ShiftLeft', 'ShiftRight']],
+  ['fire', '開火', 'hold', ['Space', 'Mouse0']],
+  ['w1', '武器 1：電漿砲', 'press', ['Digit1']], ['w2', '武器 2：光子魚雷', 'press', ['Digit2']], ['w3', '武器 3：貫穿雷射', 'press', ['Digit3']],
+  ['wNext', '切換下一種武器', 'press', []],
+  ['cam', '切換視角', 'press', ['KeyC']], ['mlook', '切換滑鼠轉向方式', 'press', ['KeyV']],
+  ['menu', '收合 / 展開左側選單', 'press', ['KeyP']],
+  ['orbit', '軌道線開關', 'press', ['KeyO']], ['stop', '全停', 'press', ['KeyX']],
+  ['mute', '音效開關', 'press', ['KeyM']], ['help', '操作說明', 'press', ['KeyH']],
+  ['fleet', '生成敵軍艦隊（單人）', 'press', ['KeyG']]
+];
+const KB_STORE = 'solx-controls-v1';
+const KB = { b: {}, mode: 'drag', sens: 100, inv: false };
+function kbDefaults() { KB.b = {}; for (const a of ACTS) KB.b[a[0]] = [a[3][0] || null, a[3][1] || null]; }
+function kbLoad() {
+  kbDefaults();
+  try {
+    const d = JSON.parse(localStorage.getItem(KB_STORE) || 'null'); if (!d) return;
+    if (d.b) for (const a of ACTS) { const v = d.b[a[0]]; if (Array.isArray(v)) KB.b[a[0]] = [0, 1].map(i => typeof v[i] === 'string' && v[i] ? v[i] : null); }
+    KB.mode = d.mode === 'lock' ? 'lock' : 'drag';
+    KB.sens = Math.min(300, Math.max(25, +d.sens || 100)); KB.inv = !!d.inv;
+  } catch (e) { }
+}
+function kbSave() { try { localStorage.setItem(KB_STORE, JSON.stringify(KB)); } catch (e) { } }
+kbLoad();
+const act = id => { const b = KB.b[id]; return !!(b && ((b[0] && K[b[0]]) || (b[1] && K[b[1]]))); };
+function actsOf(code) { const r = []; for (const a of ACTS) if (KB.b[a[0]][0] === code || KB.b[a[0]][1] === code) r.push(a[0]); return r; }
+const PRESS = {
+  w1: () => setWeapon(0), w2: () => setWeapon(1), w3: () => setWeapon(2), wNext: () => setWeapon((weapon + 1) % 3),
+  cam: () => setCamMode(camMode + 1), mlook: () => setMouseMode(KB.mode === 'lock' ? 'drag' : 'lock', true), menu: () => toggleMenu(),
+  orbit: () => toggleOrbits(), stop: () => fullStop(), mute: () => AudioSys.toggle(), help: () => toggleHelp(), fleet: () => spawnFleet()
+};
+const KEY_NAMES = { Space: '空白鍵', ShiftLeft: '左 Shift', ShiftRight: '右 Shift', ControlLeft: '左 Ctrl', ControlRight: '右 Ctrl', AltLeft: '左 Alt', AltRight: '右 Alt',
+  MetaLeft: '左 ⌘/Win', MetaRight: '右 ⌘/Win', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Enter: 'Enter', Tab: 'Tab', CapsLock: 'Caps Lock',
+  Backquote: '`', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Backslash: '\\', Semicolon: ';', Quote: "'", Comma: ',', Period: '.', Slash: '/',
+  Insert: 'Insert', Home: 'Home', End: 'End', PageUp: 'Page Up', PageDown: 'Page Down',
+  Mouse0: '滑鼠左鍵', Mouse1: '滑鼠中鍵', Mouse2: '滑鼠右鍵', Mouse3: '滑鼠側鍵（後）', Mouse4: '滑鼠側鍵（前）' };
+function keyName(c) {
+  if (!c) return '—';
+  if (KEY_NAMES[c]) return KEY_NAMES[c];
+  let m = c.match(/^Key([A-Z])$/); if (m) return m[1];
+  m = c.match(/^Digit(\d)$/); if (m) return m[1];
+  m = c.match(/^Numpad(.+)$/); if (m) return '數字鍵 ' + m[1];
+  return c;
+}
+const keysOf = id => KB.b[id].filter(Boolean).map(keyName).join('、') || '（未設定）';
+// ---------- 鍵盤 ----------
+let kbCap = null; // 正在設定的欄位 { id, s, el }
 addEventListener('keydown', e => {
-  if (!started || (e.target && e.target.tagName === 'INPUT')) return;
-  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
-  if (e.repeat) { K[e.code] = true; return; }
+  if (kbCap) { e.preventDefault(); e.stopPropagation(); kbCaptureKey(e.code); return; }
+  if (e.code === 'Escape' && !$('keyset').classList.contains('hidden')) { closeKeyset(); return; }
+  if (!$('keyset').classList.contains('hidden')) return; // 設定面板開啟中：不操作戰機
+  if (!started || (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA'))) return;
+  const acts = actsOf(e.code);
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'].includes(e.code) || (acts.length && !/^F\d+$/.test(e.code))) e.preventDefault();
   K[e.code] = true;
-  if (e.code === 'Digit1') setWeapon(0);
-  if (e.code === 'Digit2') setWeapon(1);
-  if (e.code === 'KeyM') AudioSys.toggle();
-  if (e.code === 'KeyX') fullStop();
-  if (e.code === 'KeyH') toggleHelp();
-  if (e.code === 'KeyG') spawnFleet();
-  if (e.code === 'Digit3') setWeapon(2);
-  if (e.code === 'KeyC') setCamMode(camMode + 1);
-  if (e.code === 'KeyO') toggleOrbits();
-});
+  if (e.repeat) return;
+  for (const id of acts) if (PRESS[id]) PRESS[id]();
+}, true);
 addEventListener('keyup', e => { K[e.code] = false; });
 addEventListener('blur', () => { for (const k in K) K[k] = false; mouseFire = false; dragging = false; });
+// ---------- 滑鼠按鍵（可綁定為動作，例如左鍵＝開火） ----------
+let lockClick = false;
+addEventListener('mousedown', e => {
+  if (kbCap) { // 設定模式：在等待中的欄位上按滑鼠鍵 = 綁定該滑鼠鍵；按別處 = 取消
+    e.preventDefault(); e.stopPropagation();
+    if (e.target === kbCap.el) kbAssign('Mouse' + e.button); else kbCancel();
+    return;
+  }
+  if (e.target !== canvas) return;
+  if (lockClick) { lockClick = false; return; } // 這一下只是用來進入滑鼠鎖定
+  if (camMode === 2 && !mlocked && e.button === 0) return; // 環繞視角：左鍵拖曳旋轉，不開火
+  K['Mouse' + e.button] = true;
+}, true);
+addEventListener('mouseup', e => { K['Mouse' + e.button] = false; }, true);
+addEventListener('click', e => { if (kbCap || e.target === kbJustBound) { e.preventDefault(); e.stopPropagation(); kbJustBound = null; } }, true);
+let kbJustBound = null;
+// ---------- 滑鼠直接轉向（Pointer Lock，Esc 退出） ----------
+let mlocked = false;
+function lockAllowed() {
+  return started && KB.mode === 'lock' && !isTouch && ['overlay', 'lobby', 'keyset', 'vsResult', 'deadBox'].every(id => $(id).classList.contains('hidden'));
+}
+function requestMouseLock() { try { const r = canvas.requestPointerLock(); if (r && r.catch) r.catch(() => { }); } catch (e) { } }
+function setMouseMode(m, announce) {
+  KB.mode = m === 'lock' ? 'lock' : 'drag'; kbSave();
+  if (KB.mode !== 'lock' && mlocked) document.exitPointerLock();
+  renderKeyset(); renderKeyHelp();
+  if (announce) toast(KB.mode === 'lock' ? '🎯 滑鼠直接轉向：點一下畫面進入，按 Esc 退出' : '🖱 滑鼠轉向：按住滑鼠拖曳');
+}
+document.addEventListener('pointerlockchange', () => {
+  const was = mlocked; mlocked = document.pointerLockElement === canvas;
+  if (!mlocked) for (const k in K) if (k.startsWith('Mouse')) K[k] = false;
+  if (mlocked && !was) toast('🎯 滑鼠直接轉向中 · 按 Esc 退出');
+  else if (!mlocked && was && started) toast('已退出滑鼠直接轉向 · 點一下畫面可重新進入');
+});
+document.addEventListener('pointerlockerror', () => { if (KB.mode === 'lock') toast('⚠ 瀏覽器拒絕鎖定滑鼠，請再點一次畫面'); });
+document.addEventListener('mousemove', e => {
+  if (!mlocked) return;
+  const k = KB.sens / 100, dx = (e.movementX || 0) * k, dy = (e.movementY || 0) * k * (KB.inv ? -1 : 1);
+  if (camMode === 2) { orbitCam.yaw -= dx * 0.006; orbitCam.pitch = clamp(orbitCam.pitch + dy * 0.005, -1.45, 1.45); return; }
+  mdx += dx; mdy += dy;
+});
+function updateMouseLook() { // 每幀：開啟面板時自動釋放游標、顯示提示
+  const ok = lockAllowed();
+  if (mlocked && !ok) document.exitPointerLock();
+  const hint = ok && !mlocked, el = $('mlHint');
+  if (el.classList.contains('hidden') === hint) el.classList.toggle('hidden', !hint);
+}
+// ---------- 左側選單收合 ----------
+function toggleMenu(force) {
+  const f = force != null ? !!force : !$('tl').classList.contains('fold');
+  $('tl').classList.toggle('fold', f);
+  $('tlFold').textContent = f ? '▶ 選單' : '◀'; $('tlFold').title = (f ? '展開選單' : '收合選單') + `（${keysOf('menu')}）`;
+  try { localStorage.setItem('solx-menu-fold', f ? '1' : '0'); } catch (e) { }
+}
+// ---------- 按鍵設定面板 ----------
+function buildKeyset() {
+  const tb = $('ksTab').tBodies[0];
+  tb.innerHTML = ACTS.map(a => `<tr><td class="k">${a[1]}</td>` + [0, 1].map(i => `<td><button class="btn kb" data-id="${a[0]}" data-s="${i}"></button></td>`).join('') + '</tr>').join('');
+  for (const b of tb.querySelectorAll('.kb')) b.addEventListener('click', e => { e.stopPropagation(); if (kbJustBound === b) { kbJustBound = null; return; } kbStart(b); });
+  $('ksDrag').onclick = () => setMouseMode('drag');
+  $('ksLock').onclick = () => setMouseMode('lock');
+  $('ksSens').addEventListener('input', e => { KB.sens = +e.target.value; $('ksSensV').textContent = KB.sens + '%'; kbSave(); });
+  $('ksInv').addEventListener('change', e => { KB.inv = e.target.checked; kbSave(); });
+  $('ksReset').onclick = () => { kbCancel(); kbDefaults(); KB.mode = 'drag'; KB.sens = 100; KB.inv = false; kbSave(); renderKeyset(); renderKeyHelp(); toast('已恢復預設按鍵與滑鼠設定'); };
+  $('ksClose').onclick = $('ksDone').onclick = () => closeKeyset();
+  $('keyset').addEventListener('contextmenu', e => e.preventDefault());
+  $('keysBtn').onclick = () => openKeyset();
+  $('tlFold').onclick = () => toggleMenu();
+}
+function renderKeyset() {
+  for (const b of $('ksTab').querySelectorAll('.kb')) {
+    if (kbCap && kbCap.el === b) continue;
+    const c = KB.b[b.dataset.id][+b.dataset.s]; b.textContent = keyName(c); b.classList.toggle('empty', !c); b.classList.remove('wait');
+  }
+  $('ksDrag').classList.toggle('on', KB.mode === 'drag'); $('ksLock').classList.toggle('on', KB.mode === 'lock');
+  $('ksSens').value = KB.sens; $('ksSensV').textContent = KB.sens + '%'; $('ksInv').checked = KB.inv;
+}
+function openKeyset() { if (mlocked) document.exitPointerLock(); for (const k in K) K[k] = false; renderKeyset(); $('keyset').classList.remove('hidden'); AudioSys.init(); }
+function closeKeyset() { kbCancel(); $('keyset').classList.add('hidden'); renderKeyHelp(); toggleMenu($('tl').classList.contains('fold')); }
+function kbStart(b) { kbCancel(); kbCap = { id: b.dataset.id, s: +b.dataset.s, el: b }; b.classList.add('wait'); b.textContent = '按下新按鍵…'; }
+function kbCancel() { if (!kbCap) return; const el = kbCap.el; kbCap = null; el.classList.remove('wait'); renderKeyset(); }
+function kbCaptureKey(code) {
+  if (code === 'Escape') { kbCancel(); return; }
+  if (code === 'Backspace' || code === 'Delete') { KB.b[kbCap.id][kbCap.s] = null; kbSave(); kbCancel(); renderKeyHelp(); return; }
+  kbAssign(code);
+}
+function kbAssign(code) {
+  const { id, s, el } = kbCap, old = KB.b[id][s];
+  if (old !== code) {
+    for (const a of ACTS) for (let i = 0; i < 2; i++) {
+      if ((a[0] === id && i === s) || KB.b[a[0]][i] !== code) continue;
+      KB.b[a[0]][i] = old; // 與原本使用此鍵的動作對調
+      toast(old ? `「${keyName(code)}」原本用於「${a[1]}」，已和它對調（「${a[1]}」改為 ${keyName(old)}）` : `「${keyName(code)}」原本用於「${a[1]}」，已從該動作移除`);
+    }
+    if (KB.b[id][1 - s] === code) KB.b[id][1 - s] = null;
+    KB.b[id][s] = code;
+  }
+  kbSave(); kbCap = null; el.classList.remove('wait'); kbJustBound = code === 'Mouse0' ? el : null;
+  renderKeyset(); renderKeyHelp(); AudioSys.lockOn && AudioSys.lockOn(false);
+}
+function renderKeyHelp() { // 操作說明依目前配置自動更新
+  const k = keysOf, pair = (a, b) => `${k(a)} / ${k(b)}`;
+  const rows = [
+    [pair('fwd', 'back'), '加速 / 減速'], [k('warp'), '曲速衝刺（按住）'], [pair('yawL', 'yawR'), '左右轉向'], [pair('pitU', 'pitD'), '機首上仰 / 下俯'],
+    [pair('rolL', 'rolR'), '左右滾轉'], [pair('up', 'down'), '垂直升 / 降'],
+    [KB.mode === 'lock' ? '移動滑鼠' : '滑鼠拖曳', KB.mode === 'lock' ? '直接轉向（點畫面進入 · Esc 退出）' : '自由轉向'],
+    [k('fire'), '開火'], [`${k('w1')} / ${k('w2')} / ${k('w3')}`, '電漿 / 魚雷 / 貫穿雷射'], ['點擊星球', '鎖定掃描'],
+    [k('stop'), '全停'], [k('mute'), '靜音開關'], [k('fleet'), '生成敵軍艦隊'], [k('cam'), '切換視角（追尾/座艙/環繞）'],
+    [k('orbit'), '軌道導引線開關'], [k('mlook'), '切換滑鼠轉向方式'], [k('menu'), '收合 / 展開左側選單'], ['環繞視角', '拖曳旋轉・滾輪縮放'],
+    ['多人對戰', '左上【多人連線對戰】建立 / 加入房間（2～4 人）'], ['⌨ 按鍵設定', '左上按鈕可自訂所有按鍵與滑鼠'], ['介面按鈕', '復原星球與太空站']
+  ];
+  $('keyHelp').innerHTML = rows.map(r => `<div><b>${r[0]}</b>${r[1]}</div>`).join('');
+}
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('pointerdown', e => {
   if (!started) return;
+  if (e.pointerType === 'mouse' && KB.mode === 'lock') { // 直接轉向模式：不拖曳；未鎖定時點一下＝進入鎖定
+    if (!mlocked && lockAllowed()) { lockClick = true; requestMouseLock(); }
+    return;
+  }
   canvas.setPointerCapture(e.pointerId); canvas.focus();
   dragging = true; downX = e.clientX; downY = e.clientY; moved = 0; canvas._lx = e.clientX; canvas._ly = e.clientY; canvas._pid = e.pointerId;
-  if (e.pointerType === 'mouse' && e.button === 0 && camMode !== 2) mouseFire = true;
 });
 canvas.addEventListener('pointermove', e => {
   if (!dragging || e.pointerId !== canvas._pid) return;
-  const dx = e.clientX - canvas._lx, dy = e.clientY - canvas._ly; canvas._lx = e.clientX; canvas._ly = e.clientY;
+  const ks = e.pointerType === 'mouse' ? KB.sens / 100 : 1, iv = e.pointerType === 'mouse' && KB.inv ? -1 : 1;
+  const dx = (e.clientX - canvas._lx) * ks, dy = (e.clientY - canvas._ly) * ks * iv; canvas._lx = e.clientX; canvas._ly = e.clientY;
   if (camMode === 2) { if (pinch.size < 2) { orbitCam.yaw -= dx * 0.006; orbitCam.pitch = clamp(orbitCam.pitch + dy * 0.005, -1.45, 1.45); } moved += Math.abs(dx) + Math.abs(dy); return; }
   mdx += dx; mdy += dy; moved += Math.abs(dx) + Math.abs(dy);
 });
@@ -1894,10 +2104,10 @@ function updateShip(dt) {
   const inp = isActive();
   let yaw = 0, pitch = 0, roll = 0, lift = 0;
   if (inp) {
-    if (K.KeyA || K.ArrowLeft) yaw += 1; if (K.KeyD || K.ArrowRight) yaw -= 1;
-    if (K.ArrowUp) pitch += 1; if (K.ArrowDown) pitch -= 1;
-    if (K.KeyQ || T.rl) roll += 1; if (K.KeyE || T.rr) roll -= 1;
-    if (K.KeyR) lift += 1; if (K.KeyF) lift -= 1;
+    if (act('yawL')) yaw += 1; if (act('yawR')) yaw -= 1;
+    if (act('pitU')) pitch += 1; if (act('pitD')) pitch -= 1;
+    if (act('rolL') || T.rl) roll += 1; if (act('rolR') || T.rr) roll -= 1;
+    if (act('up')) lift += 1; if (act('down')) lift -= 1;
     yaw -= T.jx * 1.1; pitch -= T.jy * 1.0;
   }
   const k = 1 - Math.exp(-dt * 6);
@@ -1906,10 +2116,10 @@ function updateShip(dt) {
   _e.set(ship.ang.x * dt + mp, ship.ang.y * dt + my, ship.ang.z * dt);
   ship.quat.multiply(_q.setFromEuler(_e)).normalize();
   // 速度
-  const wantWarp = inp && (K.ShiftLeft || K.ShiftRight || T.warp);
-  if (inp && (K.KeyW || T.boost)) ship.speed = Math.min(CRUISE * player.spd, ship.speed + 50 * player.spd * dt); // 推進速度（對戰平衡參數）
+  const wantWarp = inp && (act('warp') || T.warp);
+  if (inp && (act('fwd') || T.boost)) ship.speed = Math.min(CRUISE * player.spd, ship.speed + 50 * player.spd * dt); // 推進速度（對戰平衡參數）
   if (ship.speed > CRUISE * player.spd) ship.speed = Math.max(CRUISE * player.spd, ship.speed - 60 * dt);
-  if (inp && (K.KeyS || T.brake)) ship.speed = Math.max(-12, ship.speed - 75 * dt);
+  if (inp && (act('back') || T.brake)) ship.speed = Math.max(-12, ship.speed - 75 * dt);
   const jm = Math.hypot(T.jx, T.jy); if (T.jOn && jm > 0.25 && ship.speed < 22) ship.speed += 22 * jm * dt;
   ship.warpF += ((wantWarp ? 1 : 0) - ship.warpF) * (1 - Math.exp(-dt * (wantWarp ? 1.6 : 3)));
   if (ship.warpF < 0.002) ship.warpF = 0;
@@ -1986,7 +2196,7 @@ function updateStreaks(dt) {
 }
 function updateShipFx(dt) {
   const thr = clamp(Math.abs(ship.speed) / CRUISE, 0, 1), w = ship.warpF;
-  const L = 0.5 + thr * 2.2 + w * 8.5 + (T.boost || K.KeyW ? 0.6 : 0); // 衝刺時尾焰拉長
+  const L = 0.5 + thr * 2.2 + w * 8.5 + (T.boost || act('fwd') ? 0.6 : 0); // 衝刺時尾焰拉長
   ship.flames.forEach((f, i) => {
     const core = i % 2 === 1; const fl = 0.9 + Math.random() * 0.2;
     f.scale.z = L * fl * (core ? 0.75 : 1);
@@ -3112,7 +3322,7 @@ function updateEnvFx(dt) {
     if (ringNoteT <= 0) { ringNoteT = 12; toast('❄ 穿越' + r.name + '：冰晶粒子撞擊機身'); }
   }
   // 曲速環境低鳴
-  const ww = isActive() && (K.ShiftLeft || K.ShiftRight || T.warp);
+  const ww = isActive() && (act('warp') || T.warp);
   rumbleT -= dt; if (ww && !warpWas && rumbleT <= 0) { AudioSys.warpRumble(); rumbleT = 1.5; }
   warpWas = ww;
 }
@@ -4285,7 +4495,7 @@ function frame(now) {
   updateCamera(dt);
   const inp = isActive();
   fireCd -= dt;
-  if (inp && (K.Space || mouseFire || T.fire || T.lz) && fireCd <= 0 && !nav.active) fire();
+  if (inp && (act('fire') || T.fire || T.lz) && fireCd <= 0 && !nav.active) fire();
   updateProjectiles(dt);
   updateLaser(dt);
   updateGhost(dt);
@@ -4299,6 +4509,7 @@ function frame(now) {
   updateStreaks(dt);
   autoLock(dt);
   updateHUD(dt);
+  updateMouseLook();
   AudioSys.setEngine(clamp(Math.abs(ship.speed) / CRUISE, 0, 1), Math.max(ship.warpF, nav.active ? 0.8 : 0));
   renderer.render(scene, camera);
 }
@@ -4316,6 +4527,7 @@ try {
   PA = makeParticles(isTouch ? 800 : 1200, THREE.AdditiveBlending);
   PN = makeParticles(isTouch ? 320 : 500, THREE.NormalBlending);
   initFrags(); initEnemies(); initPlayerFx(); initEnemyBars(); initChunks(); collectOrbitLines(); applyOrbits(); initVs(); initSetup();
+  buildKeyset(); renderKeyHelp(); toggleMenu(localStorage.getItem('solx-menu-fold') === '1' || (isTouch && innerWidth < 900 && localStorage.getItem('solx-menu-fold') == null));
   setWeapon(0);
   // 初始位置：地球附近
   updateBodies(0);
@@ -4333,7 +4545,7 @@ $('startBtn').onclick = () => {
   if (!window._welcomed) { window._welcomed = true; toast('歡迎，指揮官！點擊左上導航即可躍遷至任一天體'); }
 };
 window.__sim = { ship, bodies, startNav, impact, testHit, setWeapon, fire, K, T, spawnFleet, restoreAll, player, belt, enemies, orbiters, onHit, craterAt, surfaces, damagePlayer, galilean,
-  LZ, laserTrigger, setCamMode, cam: () => camMode, chunks, tunnels, shatterPlanet, toggleOrbits, orbitCam, setLock, sphereTargets, splitAsteroid, breakAsteroid, hitAsteroid, laserTrace, NET, opp, ghosts, hostRoom, joinRoom, leaveVs, rematchSetup, startMatch };
+  LZ, laserTrigger, setCamMode, cam: () => camMode, chunks, tunnels, shatterPlanet, toggleOrbits, orbitCam, setLock, sphereTargets, splitAsteroid, breakAsteroid, hitAsteroid, laserTrace, NET, opp, ghosts, hostRoom, joinRoom, leaveVs, rematchSetup, startMatch, KB, act, setMouseMode, toggleMenu, mlocked: () => mlocked };
 </script>
 </body>
 </html>
