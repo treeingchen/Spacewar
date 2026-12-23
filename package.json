@@ -1,0 +1,16 @@
+{
+  "name": "spacewar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SOL-X solar system flight & combat simulator with a WebSocket relay server for online multiplayer",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
